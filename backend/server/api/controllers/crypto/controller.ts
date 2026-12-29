@@ -1,3 +1,4 @@
+import { parseLimit } from "./limit";
 import { Request, Response } from 'express';
 import SetResponse from '../../../common/response.handler';
 import * as Interfaces from '../../interfaces';
@@ -26,10 +27,10 @@ class Controller {
         });
       }
 
-      const parsedLimit = parseInt(limit as string, 10);
-      if (isNaN(parsedLimit) || parsedLimit <= 0) {
+      const parsedLimit = parseLimit(limit);
+      if (parsedLimit === null) {
         return SetResponse.error(res, httpStatus.BAD_REQUEST, {
-          message: 'Invalid limit value. Must be a positive number.',
+          message: 'Invalid limit value. Must be a positive integer.',
           error: true,
         });
       }

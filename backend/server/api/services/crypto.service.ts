@@ -90,7 +90,6 @@ export class CryptoService {
           url += `${symbol}/history`;
           params.delete('symbol');
           params.append('period_id', interval);
-          params.append('limit', limit.toString());
           break;
         case 'kraken':
           params.delete('symbol');
@@ -99,7 +98,6 @@ export class CryptoService {
         case 'bitfinex':
           url += `${symbol}/hist`;
           params.delete('symbol');
-          params.append('limit', limit.toString());
           break;
       }
 
